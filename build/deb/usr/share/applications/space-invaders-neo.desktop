@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Space Invaders Neo
+Comment=Arcade space shooter
+Exec=space-invaders-neo
+Icon=space-invaders-neo
+Terminal=false
+Type=Application
+Categories=Game;ArcadeGame;
+Keywords=game;arcade;space;shooter;

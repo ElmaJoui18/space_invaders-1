@@ -1,0 +1,6 @@
+# Dependencias de runtime y desarrollo
+pygame>=2.5
+numpy
+opencv-python-headless
+pillow
+pytest>=7

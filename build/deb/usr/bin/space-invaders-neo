@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+cd /usr/share/games/space-invaders-neo
+exec /usr/share/games/space-invaders-neo/space-invaders-neo "$@"
