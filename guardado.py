@@ -2,27 +2,46 @@
 
 import json
 from pathlib import Path
+from typing import Any, cast
+
 from game_state import state
-from utilidades import get_asset_path, get_user_data_path
+from utilidades import get_user_data_path
 
 ARCHIVO = Path(get_user_data_path("progreso.json"))
 
-CLAVES_MEJORAS = ("vidas_iniciales", "vidas_max", "esquivar", "velocidad", "daño", "canones_extra", "puntos")
-CLAVES_HABILIDADES = ("dash", "batallon", "fuego_amigo", "fuego_concentrado", 
-                      "barrido_cosmico", "escudo_absoluto", "tormenta_misiles",
-                      "arma_auto_cannon", "arma_rockets", "arma_zapper", "arma_big_space_gun")
+CLAVES_MEJORAS = (
+    "vidas_iniciales",
+    "vidas_max",
+    "esquivar",
+    "velocidad",
+    "daño",
+    "canones_extra",
+    "puntos",
+)
+CLAVES_HABILIDADES = (
+    "dash",
+    "batallon",
+    "fuego_amigo",
+    "fuego_concentrado",
+    "barrido_cosmico",
+    "escudo_absoluto",
+    "tormenta_misiles",
+)
 
 
-def _leer_datos() -> dict:
+def _leer_datos() -> dict[str, Any]:
     if not ARCHIVO.exists():
         return {}
     try:
-        return json.loads(ARCHIVO.read_text(encoding="utf-8"))
+        return cast(dict[str, Any], json.loads(ARCHIVO.read_text(encoding="utf-8")))
     except (json.JSONDecodeError, OSError):
         return {}
 
 
-def guardar(mejoras, habilidades) -> None:
+from typing import Any
+
+
+def guardar(mejoras: Any, habilidades: Any) -> None:
     datos = _leer_datos()
     datos["mejoras"] = {k: getattr(mejoras, k) for k in CLAVES_MEJORAS}
     datos["habilidades"] = {k: getattr(habilidades, k) for k in CLAVES_HABILIDADES}
@@ -37,7 +56,7 @@ def guardar(mejoras, habilidades) -> None:
     ARCHIVO.write_text(json.dumps(datos, indent=2), encoding="utf-8")
 
 
-def cargar(mejoras, habilidades):
+def cargar(mejoras: Any, habilidades: Any) -> dict:
     datos = _leer_datos()
 
     mejoras_guardadas = datos.get("mejoras", {})
@@ -68,7 +87,7 @@ def cargar(mejoras, habilidades):
     return progreso
 
 
-def cargar_settings():
+def cargar_settings() -> dict[str, Any]:
     datos = _leer_datos()
     settings = datos.get("settings", {})
     if not isinstance(settings, dict):
@@ -89,7 +108,7 @@ def guardar_settings(settings: dict) -> None:
     ARCHIVO.write_text(json.dumps(datos, indent=2), encoding="utf-8")
 
 
-def guardar_progreso(clave, valor) -> None:
+def guardar_progreso(clave: str, valor: Any) -> None:
     datos = _leer_datos()
     progreso = datos.get("progreso", {})
     if not isinstance(progreso, dict):
@@ -103,7 +122,7 @@ def guardar_progreso(clave, valor) -> None:
     ARCHIVO.write_text(json.dumps(datos, indent=2), encoding="utf-8")
 
 
-def restablecer(mejoras, habilidades) -> None:
+def restablecer(mejoras: Any, habilidades: Any) -> None:
     mejoras.restablecer()
     habilidades.restablecer()
     guardar(mejoras, habilidades)

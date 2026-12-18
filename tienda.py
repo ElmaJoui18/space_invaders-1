@@ -1,31 +1,34 @@
+from typing import Any
+
 import pygame
+
 import constantes as c
 import utilidades as u
 from game_state import state
 
 
 class TiendaMejoras:
-    ITEMS = [
-        {"nombre": "Escudo Extra",  "precio": 500,  "tipo": "escudo"},
-        {"nombre": "Misil +1",      "precio": 300,  "tipo": "misil"},
-        {"nombre": "Speed Boost",   "precio": 400,  "tipo": "speed"},
-        {"nombre": "Disparo Triple","precio": 600,  "tipo": "triple"},
-        {"nombre": "Homing",        "precio": 700,  "tipo": "homing"},
-        {"nombre": "Daño +20%",     "precio": 1000, "tipo": "daño"},
-        {"nombre": "Velocidad Bala","precio": 800,  "tipo": "vel_bala"},
+    ITEMS: list[dict[str, Any]] = [
+        {"nombre": "Escudo Extra", "precio": 500, "tipo": "escudo"},
+        {"nombre": "Misil +1", "precio": 300, "tipo": "misil"},
+        {"nombre": "Speed Boost", "precio": 400, "tipo": "speed"},
+        {"nombre": "Disparo Triple", "precio": 600, "tipo": "triple"},
+        {"nombre": "Homing", "precio": 700, "tipo": "homing"},
+        {"nombre": "Daño +20%", "precio": 1000, "tipo": "daño"},
+        {"nombre": "Velocidad Bala", "precio": 800, "tipo": "vel_bala"},
     ]
 
-    def __init__(self):
-        self.opcion = 0
-        self.comprado = [False] * len(self.ITEMS)
-        self.mejoras_activas = {}
+    def __init__(self) -> None:
+        self.opcion: int = 0
+        self.comprado: list[bool] = [False] * len(self.ITEMS)
+        self.mejoras_activas: dict[str, bool] = {}
 
-    def abrir(self):
+    def abrir(self) -> None:
         self.opcion = 0
         self.comprado = [False] * len(self.ITEMS)
         self.mejoras_activas.clear()
 
-    def manejar_evento(self, ev):
+    def manejar_evento(self, ev: pygame.event.Event) -> str | None:
         if ev.type == pygame.KEYDOWN:
             if ev.key == pygame.K_UP:
                 self.opcion = (self.opcion - 1) % (len(self.ITEMS) + 1)
@@ -44,7 +47,7 @@ class TiendaMejoras:
                 return "siguiente"
         return None
 
-    def aplicar_mejoras(self):
+    def aplicar_mejoras(self) -> None:
         ta = pygame.time.get_ticks()
         if self.mejoras_activas.get("escudo"):
             state.escudo_activo = True
@@ -64,8 +67,10 @@ class TiendaMejoras:
         if self.mejoras_activas.get("vel_bala"):
             pass
 
-    def dibujar(self, pantalla):
-        pantalla.fill(c.FONDO_SIGUIENTE)
+    def dibujar(self, pantalla: pygame.Surface) -> None:
+        overlay = pygame.Surface(pantalla.get_size(), pygame.SRCALPHA)
+        overlay.fill((*c.FONDO_SIGUIENTE, 120))
+        pantalla.blit(overlay, (0, 0))
 
         panel = pygame.Rect(c.ANCHO * 0.1, 40, c.ANCHO * 0.8, c.ALTO - 80)
         u.draw_panel(pantalla, panel, alpha=200, border_color=c.UI_PANEL_BORDE)
@@ -102,23 +107,31 @@ class TiendaMejoras:
                 estado = f"{precio} PTS"
             else:
                 color_nombre = c.UI_TEXTO_ATENUADO
-                color_precio = (120, 50, 50)
+                color_precio = c.UI_BLOQUEO_TEXTO
                 estado = f"{precio} PTS"
 
             if self.opcion == i:
                 indicador = ">>"
                 label_w = u.F_MENU.ancho(item["nombre"])
-                u.F_MENU.blit(pantalla, indicador, x_nombre - 50 - label_w // 2, yy, c.NEON_AMARILLO)
+                u.F_MENU.blit(
+                    pantalla, indicador, x_nombre - 50 - label_w // 2, yy, c.NEON_AMARILLO
+                )
 
             u.F_MENU.blit(pantalla, item["nombre"], x_nombre, yy, color_nombre)
-            u.F_MENU.blit(pantalla, estado, panel.right - 60 - u.F_MENU.ancho(estado), yy, color_precio)
+            u.F_MENU.blit(
+                pantalla, estado, panel.right - 60 - u.F_MENU.ancho(estado), yy, color_precio
+            )
 
             if self.comprado[i]:
                 u.F_HUD.blit_c(pantalla, "✓", panel.right - 60, yy, c.NEON_VERDE)
             elif not puede:
-                pygame.draw.line(pantalla, (120, 50, 50),
-                                 (x_nombre, yy + u.F_MENU.alto("X") + 2),
-                                 (panel.right - 60, yy + u.F_MENU.alto("X") + 2), 2)
+                pygame.draw.line(
+                    pantalla,
+                    c.UI_BLOQUEO_TEXTO,
+                    (x_nombre, yy + u.F_MENU.alto("X") + 2),
+                    (panel.right - 60, yy + u.F_MENU.alto("X") + 2),
+                    2,
+                )
 
         y_sig = y_tope + len(self.ITEMS) * paso
         color_sig = c.NEON_VERDE if self.opcion == len(self.ITEMS) else c.UI_TEXTO_SECUNDARIO
@@ -126,5 +139,9 @@ class TiendaMejoras:
         if self.opcion == len(self.ITEMS):
             indicador = ">>"
             label_w = u.F_MENU.ancho("[ CONTINUAR AL SIGUIENTE NIVEL ]")
-            u.F_MENU.blit(pantalla, indicador, c.ANCHO // 2 - label_w // 2 - 50, y_sig, c.NEON_AMARILLO)
-        u.F_MENU.blit_c(pantalla, "[ CONTINUAR AL SIGUIENTE NIVEL ]", c.ANCHO // 2, y_sig, color_sig)
+            u.F_MENU.blit(
+                pantalla, indicador, c.ANCHO // 2 - label_w // 2 - 50, y_sig, c.NEON_AMARILLO
+            )
+        u.F_MENU.blit_c(
+            pantalla, "[ CONTINUAR AL SIGUIENTE NIVEL ]", c.ANCHO // 2, y_sig, color_sig
+        )

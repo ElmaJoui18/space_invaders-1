@@ -3,6 +3,7 @@
 # Esta clase centraliza todas las variables de estado que antes estaban en constantes.py
 
 import random
+from typing import Any
 
 
 class GameMode:
@@ -17,16 +18,27 @@ class GameMode:
 class GameState:
     """Clase que encapsula todo el estado mutable del juego."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         # Estado del juego
         self.estado = "MENU"
         self.opcion_seleccionada = 0
         self.pausa_opcion = 0
         self.pausa_opciones = ["REANUDAR", "AJUSTES", "MENU PRINCIPAL", "SALIR"]
         self.modo_actual = GameMode.NORMAL
-        
+
         # Estado DEV (desarrollador)
         self.habilidades_desbloqueadas = False
+
+        # Difficulty scaling
+        self.difficulty_multiplier = 1.0
+        self.max_difficulty_multiplier = 3.0
+
+        # Fade system
+        self.fade_alpha = 0
+        self.fade_target = 0
+        self.fade_color = (0, 0, 0)
+        self.fade_timer = 0.0
+        self._vinieta_alpha_prev = -1
 
         # Posición de la nave
         self.nave_x = 0
@@ -40,15 +52,14 @@ class GameState:
         self.nodriza_y = 50
 
         # Balas y proyectiles
-        self.balas = []
-        self.balas_enemigas = []
+        self.balas: list[Any] = []
+        self.balas_enemigas: list[Any] = []
 
         # Powerups
-        self.powerups = []
-        self.ranuras_powerups = []
+        self.powerups: list[Any] = []
+        self.ranuras_powerups: list[Any] = []
         self.timer_homing_fin = 0
         self.municion_misil = 0
-        self.municion_auto_cannon = 0
         self.ultimate_misiles_timer = 0
         self.cargando_fuego_concentrado = False
         self.arma_actual = "normal"
@@ -62,7 +73,7 @@ class GameState:
         self.escudo_absoluto_activo = False
         self.escudo_timer_fin = 0
         self.escudo_duracion = 5000
-        self.tipo_escudo = 'escudo'
+        self.tipo_escudo = "escudo"
         self.triple_shot_activo = False
         self.triple_shot_timer_fin = 0
         self.triple_shot_duracion = 8000
@@ -70,16 +81,16 @@ class GameState:
         self.speed_boost_timer_fin = 0
         self.speed_boost_duracion = 6000
         self.speed_boost_multiplier = 1.5
-        self.tipo_motor = 'base'
+        self.tipo_motor = "base"
         self.motor_timer_fin = 0
 
         # Escudos y partículas
-        self.escudos = []
-        self.particulas = []
-        self.particle_pool = []
+        self.escudos: list[Any] = []
+        self.particulas: list[Any] = []
+        self.particle_pool: list[Any] = []
 
         # Sistema de números de daño flotantes
-        self.damage_numbers = []
+        self.damage_numbers: list[Any] = []
 
         # Puntuación y progreso
         self.puntos = 0
@@ -93,19 +104,19 @@ class GameState:
         self.invencible = False
         self.tiempo_invencible_fin = 0
 
-         # Enemigos
-        self.enemigos = []
+        # Enemigos
+        self.enemigos: list[Any] = []
 
         # Sistema de olas y formaciones
         self.formacion_actual = "grid"
-        self.grupos_ola = []
+        self.grupos_ola: list[Any] = []
         self.ola_actual = 0
         self.timer_transicion_ola = 0
         self.olas_pendientes = False
 
         # Eventos dinámicos de nivel
-        self.eventos_nivel = []
-        self.nivel_eventos_activos = []
+        self.eventos_nivel: list[Any] = []
+        self.nivel_eventos_activos: list[Any] = []
         self.nivel_inicio_timer = 0
         self.primera_muerte_nivel = False
         self.enemigos_iniciales_nivel = 0
@@ -117,7 +128,7 @@ class GameState:
         self.jugador_marcado_fin = 0
 
         # Jefe (boss)
-        self.jefe = {
+        self.jefe: dict[str, Any] = {
             "activo": False,
             "fase": 1,
             "nombre": "NÚCLEO NODRIZA",
@@ -169,9 +180,9 @@ class GameState:
         self.clima_duracion = 0
         self.clima_alpha_actual = 1.0
         self.clima_fade_dir = 0
-        self.clima_meteoritos = []
-        self.clima_asteroides = []
-        self.clima_fragmentos = []
+        self.clima_meteoritos: list[Any] = []
+        self.clima_asteroides: list[Any] = []
+        self.clima_fragmentos: list[Any] = []
 
         # Dificultad dinámica
         self.difficulty_multiplier = 1.0
@@ -188,12 +199,12 @@ class GameState:
         self.hitstop_hasta = 0
 
         # Flash de pantalla (destello de color breve, p.ej. daño recibido)
-        self.flash_color = None          # tupla RGB o None
-        self.flash_alpha = 0.0           # alpha actual (decae con el tiempo)
-        self.flash_decay = 6.0           # cuánto baja el alpha por frame
+        self.flash_color: tuple[int, int, int] | None = None  # tupla RGB o None
+        self.flash_alpha = 0.0  # alpha actual (decae con el tiempo)
+        self.flash_decay = 6.0  # cuánto baja el alpha por frame
 
         # Fondo animado
-        self.estrellas = []
+        self.estrellas: list[Any] = []
 
         # Accessibility / opciones de UI
         self.disable_flashes = False
@@ -203,15 +214,17 @@ class GameState:
         self.debug_hitboxes = False
         # Transición visual de pantalla
         self.fade_alpha = 0
-        self.fade_direction = 0  # -1=fade out, +1=fade in
+        self.fade_target = 0
 
         # Feedback de UI (T10/T18): timestamps para reaccionar a eventos.
-        self.tiempo_ultimo_dano = -99999   # último impacto recibido por la nave
-        self.tiempo_ultima_accion = 0      # última entrada del jugador (idle)
+        self.tiempo_ultimo_dano = -99999  # último impacto recibido por la nave
+        self.tiempo_ultima_accion = 0  # última entrada del jugador (idle)
 
-    def inicializar_pantalla(self, ancho, alto):
+    def inicializar_pantalla(self, ancho: int, alto: int) -> None:
         """Inicializa valores que dependen del tamaño de pantalla."""
-        self.nave_x = int(ancho * 0.15) + (int(ancho * (1 - 0.15)) - int(ancho * 0.15) - 50) // 2
+        from utilidades import calcular_x_nave_centro
+
+        self.nave_x = calcular_x_nave_centro(ancho)
         self.nave_y = alto - 80
         self.jefe["ancho"] = max(240, int(ancho * (1 - 2 * 0.15)) - 40)
         self.estrellas = [
@@ -219,7 +232,7 @@ class GameState:
             for _ in range(180)
         ]
 
-    def resetear_progreso_sesion(self):
+    def resetear_progreso_sesion(self) -> None:
         """Resetea datos de la sesión actual sin borrar mejoras persistentes."""
         self.puntos = 0
         self.puntos_bancados = False
@@ -253,7 +266,7 @@ class GameState:
         self.challenge_kills = 0
         self.arma_actual = "normal"
         self.motor_timer_fin = 0
-        self.tipo_motor = 'base'
+        self.tipo_motor = "base"
         self.clima_activo = None
         self.clima_timer = 0
         self.clima_duracion = 0
@@ -262,5 +275,6 @@ class GameState:
         self.clima_meteoritos = []
         self.clima_asteroides = []
         self.clima_fragmentos = []
+
 
 state = GameState()

@@ -1,0 +1,36 @@
+[project]
+name = "space-invaders-neo"
+version = "3.0.0D"
+description = "Clon moderno de Space Invaders construido en Python con Pygame"
+requires-python = ">=3.9"
+dependencies = [
+    "pygame>=2.5",
+    "numpy",
+    "opencv-python-headless",
+    "pillow",
+    "pytest>=7",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+space-invaders-neo = "main:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["constantes", "utilidades", "game_state", "alien", "jugador", "balas", "habilidades", "mejoras", "audio", "guardado", "logros", "hud", "menu", "galeria", "animacion_destruccion", "media_capture", "asteroide", "sistema_notificaciones", "high_scores", "sistemas"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+ignore_missing_imports = false
+disallow_untyped_defs = true

@@ -98,34 +98,130 @@ Contiene todas las clases de la galería.
 ```python
 ENEMIGOS_POR_FACCION = {
     "KLAED": [
-        ("Fighter", "Caza básico. Movimiento estándar y disparo único. Primer enemigo encontrado en niveles 1-35.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Fighter - Base.png"),
-        ("Frigate", "Buque de apoyo. Dispara proyectiles dirigidos. Aparece desde nivel 3.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Frigate - Base.png"),
-        ("Scout", "Explorador rápido. Bajo HP pero alta velocidad. Detecta posiciones del jugador.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Scout - Base.png"),
-        ("Bomber", "Bombardero. Lanza proyectiles explosivos con área de efecto. Letal en formaciones.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Bomber - Base.png"),
-        ("Dreadnought", "Acorazado. HP masivo y disparos múltiples. Jefe de nivel menor.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Dreadnought - Base.png"),
-        ("Battlecruiser", "Crucero de batalla. Armas pesadas y resistencia alta. Aparece en niveles avanzados.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Battlecruiser - Base.png"),
-        ("Torpedo Ship", "Lanza torpedos lentos pero de alto daño. Predecible pero peligroso.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Torpedo Ship - Base.png"),
-        ("Support Ship", "Nave de apoyo. Repara o buffa a enemigos cercanos. Priorizar eliminación.", "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Support ship - Base.png"),
+        (
+            "Fighter",
+            "Caza básico. Movimiento estándar y disparo único. Primer enemigo encontrado en niveles 1-35.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Fighter - Base.png",
+        ),
+        (
+            "Frigate",
+            "Buque de apoyo. Dispara proyectiles dirigidos. Aparece desde nivel 3.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Frigate - Base.png",
+        ),
+        (
+            "Scout",
+            "Explorador rápido. Bajo HP pero alta velocidad. Detecta posiciones del jugador.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Scout - Base.png",
+        ),
+        (
+            "Bomber",
+            "Bombardero. Lanza proyectiles explosivos con área de efecto. Letal en formaciones.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Bomber - Base.png",
+        ),
+        (
+            "Dreadnought",
+            "Acorazado. HP masivo y disparos múltiples. Jefe de nivel menor.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Dreadnought - Base.png",
+        ),
+        (
+            "Battlecruiser",
+            "Crucero de batalla. Armas pesadas y resistencia alta. Aparece en niveles avanzados.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Battlecruiser - Base.png",
+        ),
+        (
+            "Torpedo Ship",
+            "Lanza torpedos lentos pero de alto daño. Predecible pero peligroso.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Torpedo Ship - Base.png",
+        ),
+        (
+            "Support Ship",
+            "Nave de apoyo. Repara o buffa a enemigos cercanos. Priorizar eliminación.",
+            "sprites/enemigos_nivel_1-35/Kla'ed/Base/PNGs/Kla'ed - Support ship - Base.png",
+        ),
     ],
     "NAIRAN": [
-        ("Fighter", "Caza Nairan. Movimiento ágil y disparo rápido. Base de la flota.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Fighter - Base.png"),
-        ("Frigate", "Fragata Nairan. Proyectiles con seguimiento parcial. Amenaza media.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Frigate - Base.png"),
-        ("Scout", "Explorador Nairan. Velocidad aumentada, HP reducido. Señala posición al jugador.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Scout - Base.png"),
-        ("Bomber", "Bombardero Nairan. Explosivos de radio amplio. Destructivo en grupo.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Bomber - Base.png"),
-        ("Dreadnought", "Acorazado Nairan. Tanque de la flota. Dispara andanadas. HP muy alto.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Dreadnought - Base.png"),
-        ("Battlecruiser", "Crucero Nairan. Armas de energía continua. Resistente y preciso.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Battlecruiser - Base.png"),
-        ("Torpedo Ship", "Torpedero Nairan. Proyectiles lentos, daño crítico. Esquivar es esencial.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Torpedo Ship - Base.png"),
-        ("Support Ship", "Soporte Nairan. Genera escudos enemigos y repara unidades aliadas.", "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Support Ship - Base.png"),
+        (
+            "Fighter",
+            "Caza Nairan. Movimiento ágil y disparo rápido. Base de la flota.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Fighter - Base.png",
+        ),
+        (
+            "Frigate",
+            "Fragata Nairan. Proyectiles con seguimiento parcial. Amenaza media.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Frigate - Base.png",
+        ),
+        (
+            "Scout",
+            "Explorador Nairan. Velocidad aumentada, HP reducido. Señala posición al jugador.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Scout - Base.png",
+        ),
+        (
+            "Bomber",
+            "Bombardero Nairan. Explosivos de radio amplio. Destructivo en grupo.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Bomber - Base.png",
+        ),
+        (
+            "Dreadnought",
+            "Acorazado Nairan. Tanque de la flota. Dispara andanadas. HP muy alto.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Dreadnought - Base.png",
+        ),
+        (
+            "Battlecruiser",
+            "Crucero Nairan. Armas de energía continua. Resistente y preciso.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Battlecruiser - Base.png",
+        ),
+        (
+            "Torpedo Ship",
+            "Torpedero Nairan. Proyectiles lentos, daño crítico. Esquivar es esencial.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Torpedo Ship - Base.png",
+        ),
+        (
+            "Support Ship",
+            "Soporte Nairan. Genera escudos enemigos y repara unidades aliadas.",
+            "sprites/enemigos_nivel_36-65/Nairan/Designs - Base/PNGs/Nairan - Support Ship - Base.png",
+        ),
     ],
     "NAUTOLAN": [
-        ("Fighter", "Caza Nautolan. Movimiento errático. Disparos con patrones impredecibles.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Fighter - Base.png"),
-        ("Frigate", "Fragata Nautolan. Dispara ráfagas concentradas. Daño por sostenido.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Frigate - Base.png"),
-        ("Scout", "Explorador Nautolan. Aparece en grupos. Rodea al jugador constantemente.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Scout - Base.png"),
-        ("Bomber", "Bombardero Nautolan. Minas de proximidad. Dejan zonas peligrosas.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Bomber - Base.png"),
-        ("Dreadnought", "Acorazado Nautolan. HP extremo. Dispara oleadas de proyectiles.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Dreadnought - Base.png"),
-        ("Battlecruiser", "Crucero Nautolan. Armas de plasma. Penetran escudos básicos.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Battlecruiser - Base.png"),
-        ("Torpedo Ship", "Torpedero Nautolan. Misiles teledirigidos. Rastreo persistente.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Torpedo Ship.png"),
-        ("Support Ship", "Soporte Nautolan. Invoca enemigos menores y aplica buffs de velocidad.", "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Support - Base.png"),
+        (
+            "Fighter",
+            "Caza Nautolan. Movimiento errático. Disparos con patrones impredecibles.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Fighter - Base.png",
+        ),
+        (
+            "Frigate",
+            "Fragata Nautolan. Dispara ráfagas concentradas. Daño por sostenido.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Frigate - Base.png",
+        ),
+        (
+            "Scout",
+            "Explorador Nautolan. Aparece en grupos. Rodea al jugador constantemente.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Scout - Base.png",
+        ),
+        (
+            "Bomber",
+            "Bombardero Nautolan. Minas de proximidad. Dejan zonas peligrosas.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Bomber - Base.png",
+        ),
+        (
+            "Dreadnought",
+            "Acorazado Nautolan. HP extremo. Dispara oleadas de proyectiles.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Dreadnought - Base.png",
+        ),
+        (
+            "Battlecruiser",
+            "Crucero Nautolan. Armas de plasma. Penetran escudos básicos.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Battlecruiser - Base.png",
+        ),
+        (
+            "Torpedo Ship",
+            "Torpedero Nautolan. Misiles teledirigidos. Rastreo persistente.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Torpedo Ship.png",
+        ),
+        (
+            "Support Ship",
+            "Soporte Nautolan. Invoca enemigos menores y aplica buffs de velocidad.",
+            "sprites/enemigos_nivel_66-100/Nautolan/Designs - Base/PNGs/Nautolan Ship - Support - Base.png",
+        ),
     ],
 }
 ```
@@ -133,10 +229,22 @@ ENEMIGOS_POR_FACCION = {
 #### Datos de eventos
 ```python
 EVENTOS = [
-    ("Refuerzo", "Activado cuando el 50% de enemigos han muerto. Aparecen 5-8 enemigos en formación de línea con 1.3x HP. Aumenta la presión en oleadas avanzadas."),
-    ("Alarma", "Se activa en la primera muerte del nivel. Incrementa la velocidad de movimiento de todos los enemigos activos en un 40%. Reduce el tiempo de reacción del jugador."),
-    ("Clima", "Trigger por temporizador (30s). Cambia el entorno por 20-40 segundos. Puede activar niebla (reduce visibilidad), meteoritos (caen del cielo) o asteroides (rocas grandes que se fragmentan)."),
-    ("Último Empeño", "Disparado cuando quedan menos del 20% de enemigos. Invoca 4-5 kamikazes por lateral. Requiere posicionamiento defensivo y gestión de espacio."),
+    (
+        "Refuerzo",
+        "Activado cuando el 50% de enemigos han muerto. Aparecen 5-8 enemigos en formación de línea con 1.3x HP. Aumenta la presión en oleadas avanzadas.",
+    ),
+    (
+        "Alarma",
+        "Se activa en la primera muerte del nivel. Incrementa la velocidad de movimiento de todos los enemigos activos en un 40%. Reduce el tiempo de reacción del jugador.",
+    ),
+    (
+        "Clima",
+        "Trigger por temporizador (30s). Cambia el entorno por 20-40 segundos. Puede activar niebla (reduce visibilidad), meteoritos (caen del cielo) o asteroides (rocas grandes que se fragmentan).",
+    ),
+    (
+        "Último Empeño",
+        "Disparado cuando quedan menos del 20% de enemigos. Invoca 4-5 kamikazes por lateral. Requiere posicionamiento defensivo y gestión de espacio.",
+    ),
 ]
 ```
 

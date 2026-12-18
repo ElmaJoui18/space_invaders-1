@@ -1,4 +1,7 @@
+from typing import Any
+
 import pygame
+
 import constantes as c
 import utilidades as u
 from game_state import state
@@ -7,38 +10,32 @@ from game_state import state
 class PowerupSystem:
     """Gestiona la lógica de actualización y activación de powerups."""
 
-    POWERUP_HANDLERS = {
-        "homing": lambda pu, h: setattr(state, 'timer_homing_fin', pygame.time.get_ticks() + 5000),
-        "misil": lambda pu, h: _manejar_misil(pu, h),
+    POWERUP_HANDLERS: dict[str, Any] = {
         "escudo": lambda pu, h: _activar_escudo(pu, "escudo", h),
-        "escudo_front": lambda pu, h: _activar_escudo(pu, "escudo_front", h),
-        "escudo_sides": lambda pu, h: _activar_escudo(pu, "escudo_sides", h),
-        "escudo_round": lambda pu, h: _activar_escudo(pu, "escudo_round", h),
         "triple_shot": lambda pu, h: _activar_triple_shot(pu, h),
-        "auto_cannon": lambda pu, h: _activar_auto_cannon(pu, h),
         "speed_boost": lambda pu, h: _activar_speed_boost(pu, h),
-        "motor_base": lambda pu, h: _activar_motor(pu, "base", h),
-        "motor_burst": lambda pu, h: _activar_motor(pu, "burst", h),
-        "motor_pulse": lambda pu, h: _activar_motor(pu, "pulse", h),
-        "motor_supercharged": lambda pu, h: _activar_motor(pu, "supercharged", h),
     }
 
     # Fuente única de verdad: constantes.COLOR_POWERUP (T11).
     @classmethod
-    def obtener_color(cls, tipo):
+    def obtener_color(cls, tipo: str) -> tuple[int, int, int]:
         return c.COLOR_POWERUP.get(tipo, c.NEON_MAGENTA)
 
     @classmethod
-    def activar(cls, pu, habilidades):
+    def activar(cls, pu: list[Any], habilidades: Any) -> None:
         tipo = pu[1]
         handler = cls.POWERUP_HANDLERS.get(tipo)
         if handler:
             handler(pu, habilidades)
         pc = cls.obtener_color(tipo)
-        u.spawn_particles(pu[0].centerx, pu[0].centery, 12, -4, 4, -4, 4, 15, 25, pc)
+        u.spawn_particles(
+            pu[0].centerx, pu[0].centery, 12, -4, 4, -4, 4, 15, 25, pc
+        )
 
     @classmethod
-    def actualizar(cls, dt, nave_rect, ta, habilidades):
+    def actualizar(
+        cls, dt: float, nave_rect: Any, ta: int, habilidades: Any
+    ) -> None:
         if not nave_rect:
             return
         for pu in state.powerups[:]:
@@ -53,36 +50,24 @@ class PowerupSystem:
                 state.powerups.remove(pu)
 
 
-def _manejar_misil(pu, habilidades):
-    state.municion_misil += 1
-    if state.arma_actual != "big_space_gun" and habilidades.arma_big_space_gun:
-        state.arma_actual = "big_space_gun"
-
-
-def _activar_escudo(pu, tipo, habilidades=None):
+def _activar_escudo(pu: Any, tipo: str, habilidades: Any = None) -> None:
     state.escudo_activo = True
     state.tipo_escudo = tipo
     state.escudo_timer_fin = pygame.time.get_ticks() + c.escudo_duracion
 
 
-def _activar_triple_shot(pu, habilidades=None):
+def _activar_triple_shot(pu: Any, habilidades: Any = None) -> None:
     state.triple_shot_activo = True
     state.triple_shot_timer_fin = pygame.time.get_ticks() + c.triple_shot_duracion
     if state.arma_actual != "normal":
         state.arma_actual = "normal"
 
 
-def _activar_auto_cannon(pu, habilidades):
-    state.municion_auto_cannon += 30
-    if habilidades.arma_auto_cannon:
-        state.arma_actual = "auto_cannon"
-
-
-def _activar_speed_boost(pu, habilidades=None):
+def _activar_speed_boost(pu: Any, habilidades: Any = None) -> None:
     state.speed_boost_activo = True
     state.speed_boost_timer_fin = pygame.time.get_ticks() + c.speed_boost_duracion
 
 
-def _activar_motor(pu, tipo, habilidades=None):
-    state.tipo_motor = tipo
-    state.motor_timer_fin = pygame.time.get_ticks() + 15000
+def activar_pendientes(habilidades: Any) -> None:
+    """Función vacía - no hay powerups pendientes en el sistema simplificado."""
+    pass

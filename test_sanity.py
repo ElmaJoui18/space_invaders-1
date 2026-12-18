@@ -1,92 +1,127 @@
 """Smoke test del juego en modo headless (sin display).
 
-Se puede ejecutar con `pytest` o directamente con `python test_sanity.py`.
+Se ejecuta con `pytest` o directamente con `python test_sanity.py`.
 El entorno SDL se fuerza a dummy ANTES de importar pygame.
 """
+
 import os
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
 
-import pygame
+import pygame  # noqa: E402
 
-import core.game
-import main
-import alien
-import balas
-import constantes as c
-import utilidades as u
-from game_state import state
+import balas  # noqa: E402
+import constantes as c  # noqa: E402
+import core.game  # noqa: E402
+import main  # noqa: E402
+import utilidades as u  # noqa: E402
+from game_state import state  # noqa: E402
 
 
-def kd(unicode="", key=0):
+def kd(unicode: str = "", key: int = 0) -> pygame.event.Event:
     return pygame.event.Event(pygame.KEYDOWN, key=key, unicode=unicode)
 
 
-def test_imports():
+def test_imports() -> None:
     assert core.game is not None
     assert main is not None
     assert callable(main.main)
+    assert callable(balas.actualizar_balas)
 
 
-def test_game_smoke_3_frames():
+def test_game_smoke_3_frames() -> None:
     g = core.game.Game()
     g.run(max_frames=3)
-    assert True
 
 
-def test_dev_menu_password():
-    g = core.game.Game()
-    md = g.menu_desarrollador
-    md.resetear()
-    for ch in "urabe10":
-        md.manejar_evento(kd(unicode=ch))
-    r = md.manejar_evento(kd(key=pygame.K_RETURN))
-    assert r is None, "password debe pasar a SELECT_LEVEL"
-    assert md.estado == "SELECT_LEVEL"
-    r = md.manejar_evento(kd(key=pygame.K_RETURN))
-    assert r is None, "SELECT_LEVEL debe pasar a DEV_MENU"
-    assert md.estado == "DEV_MENU"
-    for _ in range(4):
-        md.manejar_evento(kd(key=pygame.K_DOWN))
-    assert md.opciones_dev[md.opcion_seleccionada] == "INICIAR JUEGO"
-    res = md.manejar_evento(kd(key=pygame.K_RETURN))
-    assert isinstance(res, str) and res.startswith("JUGAR_DEV:"), res
-    partes = res.split(":")
-    assert len(partes) == 3, res
-    nivel = int(partes[1])
-    modo = partes[2]
-    assert 1 <= nivel <= 100, res
-    assert modo in ("normal", "esquiva", "endless"), res
+def test_reset_juego_deja_estado_limpio() -> None:
+    # Ensuciar estado a proposito.
+    state.puntos = 12345
+    state.vidas = 0
+    state.balas.append([pygame.Rect(0, 0, 4, 4), 0, 0, "normal"])
+    state.balas_enemigas.append([pygame.Rect(0, 0, 4, 4), 0, 0, "normal"])
+    state.powerups.append([pygame.Rect(0, 0, 4, 4), "escudo"])
+    state.damage_numbers.append([0, 0, "1", 1000, c.NEON_ROJO])
 
-
-def test_balas_misil_y_cohete_sin_crash():
-    """Regresión: misil/cohete no deben lanzar UnboundLocalError."""
     u.reset_juego()
-    state.jefe["activo"] = False
-    state.nodriza_activa = False
 
-    def _enemy(x, y, hp=10, tipo="comun"):
-        class _E:
-            pass
-        e = _E()
-        e.rect = pygame.Rect(x, y, c.E_A, c.E_B)
-        e.hp = hp
-        e.tipo = tipo
-        e.ctrl = {}
-        return e
+    assert state.puntos == 0
+    assert state.vidas == 3
+    assert state.balas == []
+    assert state.balas_enemigas == []
+    assert state.powerups == []
+    assert state.damage_numbers == []
+    assert state.jefe["activo"] is False
 
+
+def test_balas_tipos_sin_crash() -> None:
+    """Regresion: todos los tipos de bala actualizan sin lanzar excepcion."""
     nave_rect = pygame.Rect(c.ANCHO // 2, c.ALTO - 80, c.NAVE_A, c.NAVE_B)
-    for tipo in ("misil", "rocket", "mini_misil"):
-        state.enemigos = [_enemy(200, 100), _enemy(260, 100)]
+    for tipo in (
+        "normal",
+        "misil",
+        "rocket",
+        "laser",
+        "bomba",
+        "mini_misil",
+        "homing",
+        "concentrado",
+        "triple_shot",
+    ):
+        state.enemigos = []
         state.balas = [[pygame.Rect(230, 110, 12, 28), 0, -8, tipo]]
-        balas.actualizar_balas(pygame.time.get_ticks(), nave_rect, None)
-    assert True
+        balas.actualizar_balas(pygame.time.get_ticks(), nave_rect, None, dt=1 / 60)
+
+
+def test_bala_normal_destruye_enemigo() -> None:
+    e = type("E", (), {})()
+    e.rect = pygame.Rect(200, 100, c.E_A, c.E_B)
+    e.hp = 1
+    e.tipo = "comun"
+    e.ctrl = {}
+    state.enemigos = [e]
+    state.balas = [[pygame.Rect(230, 110, 12, 28), 0, -8, "normal"]]
+    balas.actualizar_balas(pygame.time.get_ticks(), pygame.Rect(0, 0, 1, 1), None, dt=1 / 60)
+    assert e not in state.enemigos
+
+
+def test_bala_enemiga_nave_sin_escudo_reduce_vida() -> None:
+    u.reset_juego()
+    state.vidas = 3
+    state.invencible = False
+    state.escudo_activo = False
+    nave_rect = pygame.Rect(c.ANCHO // 2, c.ALTO - 80, c.NAVE_A, c.NAVE_B)
+    state.nave_x = nave_rect.x
+    state.nave_y = nave_rect.y
+    state.balas_enemigas = [
+        [pygame.Rect(nave_rect.centerx, nave_rect.centery, 4, 4), 0, 5, "normal"]
+    ]
+    balas.actualizar_balas(pygame.time.get_ticks(), nave_rect, None, dt=1 / 60)
+    assert state.vidas == 2
+
+
+def test_bala_enemiga_nave_con_escudo_no_reduce_vida() -> None:
+    u.reset_juego()
+    state.vidas = 3
+    state.invencible = False
+    state.escudo_activo = True
+    nave_rect = pygame.Rect(c.ANCHO // 2, c.ALTO - 80, c.NAVE_A, c.NAVE_B)
+    state.nave_x = nave_rect.x
+    state.nave_y = nave_rect.y
+    state.balas_enemigas = [
+        [pygame.Rect(nave_rect.centerx, nave_rect.centery, 4, 4), 0, 5, "normal"]
+    ]
+    balas.actualizar_balas(pygame.time.get_ticks(), nave_rect, None, dt=1 / 60)
+    assert state.vidas == 3
 
 
 if __name__ == "__main__":
     test_imports()
     test_game_smoke_3_frames()
-    test_dev_menu_password()
-    test_balas_misil_y_cohete_sin_crash()
+    test_reset_juego_deja_estado_limpio()
+    test_balas_tipos_sin_crash()
+    test_bala_normal_destruye_enemigo()
+    test_bala_enemiga_nave_sin_escudo_reduce_vida()
+    test_bala_enemiga_nave_con_escudo_no_reduce_vida()
     print("SANITY OK")

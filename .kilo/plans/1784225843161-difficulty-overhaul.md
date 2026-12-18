@@ -60,7 +60,10 @@ Aumentar enormemente la dificultad del juego base aplicando nerfs al jugador y b
 ### 2.2 Corregir fórmula de disparo enemigo (crítico)
 - **`alien.py:1215`**: Reemplazar fórmula actual por:
   ```python
-  shot_chance = max(4, int(max(30, 120 - state.nivel * 6) / max(0.5, getattr(c, 'difficulty_multiplier', 1.0) * 0.7)))
+  shot_chance = max(
+      4,
+      int(max(30, 120 - state.nivel * 6) / max(0.5, getattr(c, "difficulty_multiplier", 1.0) * 0.7)),
+  )
   ```
   Motivo: fórmula actual dispara MENOS a niveles altos porque el divisor crece más rápido que el numerador.
 

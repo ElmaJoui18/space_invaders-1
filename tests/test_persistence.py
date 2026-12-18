@@ -2,14 +2,14 @@ import json
 import os
 import tempfile
 
-import utilidades as u
-from high_scores import SistemaHighScores
-from guardado import cargar
-import mejoras
 import habilidades
+import mejoras
+import utilidades as u
+from guardado import cargar
+from high_scores import SistemaHighScores
 
 
-def _hs_with_temp(path):
+def _hs_with_temp(path: str) -> SistemaHighScores:
     s = SistemaHighScores.__new__(SistemaHighScores)
     s.max_scores = 10
     s.archivo = path
@@ -17,7 +17,7 @@ def _hs_with_temp(path):
     return s
 
 
-def test_cargar_corrupt_no_es_lista():
+def test_cargar_corrupt_no_es_lista() -> None:
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "hs.json")
         with open(p, "w") as f:
@@ -27,7 +27,7 @@ def test_cargar_corrupt_no_es_lista():
         assert s.scores == []
 
 
-def test_cargar_mezcla_entradas_validas_e_invalidas():
+def test_cargar_mezcla_entradas_validas_e_invalidas() -> None:
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "hs.json")
         data = [
@@ -46,17 +46,17 @@ def test_cargar_mezcla_entradas_validas_e_invalidas():
         assert all(isinstance(x["puntos"], int) and x["puntos"] >= 0 for x in s.scores)
 
 
-def test_agregar_score_clampa_valores():
+def test_agregar_score_clampa_valores() -> None:
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "hs.json")
         s = _hs_with_temp(p)
         s.scores = []
-        assert s.agregar_score("999", 2) is not None
+        assert s.agregar_score("999", 2) is not None  # type: ignore[arg-type]
         assert s.scores[0]["puntos"] == 999
-        assert s.agregar_score(None, None) is None
+        assert s.agregar_score(None, None) is None  # type: ignore[arg-type]
 
 
-def test_apply_settings_usa_callback_no_import_main():
+def test_apply_settings_usa_callback_no_import_main() -> None:
     calls = []
     u.set_render_scale_change_callback(lambda: calls.append(1))
     try:
@@ -67,7 +67,7 @@ def test_apply_settings_usa_callback_no_import_main():
     assert 0.4 <= u.c.RENDER_SCALE <= 1.0
 
 
-def test_guardado_cargar_clampa_progreso():
+def test_guardado_cargar_clampa_progreso() -> None:
     m = mejoras.SistemaMejoras()
     h = habilidades.SistemaHabilidades()
     progreso = cargar(m, h)

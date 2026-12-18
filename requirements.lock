@@ -1,0 +1,9 @@
+# Dependencias congeladas (generado el 2026-11-18)
+mypy==2.4.0
+mypy-extensions==1.1.0
+numpy==2.5.4
+opencv-python-headless==5.0.0.93
+Pillow==11.3.0
+pygame==2.6.1
+pytest==9.1.1
+ruff==0.17.3

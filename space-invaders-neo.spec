@@ -1,84 +1,53 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all
 
-datas = [
-    ('fonts', 'fonts'),
-    ('sprites', 'sprites'),
-    ('assets', 'assets'),
-    ('ajustes.json', '.'),
-    ('progreso.json', '.'),
-    ('logros.json', '.'),
-    ('high_scores.json', '.'),
-    ('tools/ffmpeg.exe', 'tools'),
-    ('tools/ffprobe.exe', 'tools'),
-    ('tools/ffplay.exe', 'tools'),
-]
-binaries = []
-hiddenimports = [
-    'pygame',
-    'pygame.font',
-    'pygame.mixer',
-    'pygame.image',
-    'numpy',
-    'cv2',
-    'media_capture',
-    'galeria',
-    'menu',
-    'core.game',
-    'core.renderer',
-    'systems.powerup_system',
-    'systems.climate_system',
-    'sprites_powerups',
-    'fondo_animado',
-    'animacion_destruccion',
-    'sistema_notificaciones',
-    'PIL',
-    'PIL.Image',
-]
-tmp_ret = collect_all('pygame')
-datas += tmp_ret[0]
-binaries += tmp_ret[1]
-hiddenimports += tmp_ret[2]
-
+block_cipher = None
 
 a = Analysis(
-    ['main.py'],
+    ["main.py"],
     pathex=[],
-    binaries=binaries,
-    datas=datas,
-    hiddenimports=hiddenimports,
+    binaries=[],
+    datas=[
+        ("sprites", "sprites"),
+        ("assets", "assets"),
+        ("fonts", "fonts"),
+        ("ajustes.json", "."),
+    ],
+    hiddenimports=[],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
     noarchive=False,
-    optimize=0,
 )
-pyz = PYZ(a.pure)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.datas,
     [],
-    exclude_binaries=True,
-    name='space-invaders-neo',
+    name="space-invaders-neo",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
-    console=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,
     disable_windowed_traceback=False,
-    argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
 )
-coll = COLLECT(
+
+app = BUNDLE(
     exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name='space-invaders-neo',
+    name="space-invaders-neo.app",
+    icon=None,
+    bundle_identifier=None,
 )

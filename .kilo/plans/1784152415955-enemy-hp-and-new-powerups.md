@@ -74,18 +74,22 @@ def _activar_vida_extra(pu, h):
     if state.vidas < state.nave_vidas_max:
         state.vidas += 1
 
+
 def _activar_daño_boost(pu, h):
     state.daño_boost_activo = True
     state.daño_boost_timer_fin = pygame.time.get_ticks() + 15000
 
+
 def _activar_escudo_temporal(pu, h):
     state.escudo_activo = True
-    state.tipo_escudo = 'escudo_round'
+    state.tipo_escudo = "escudo_round"
     state.escudo_timer_fin = pygame.time.get_ticks() + 8000
+
 
 def _activar_disparo_rapido(pu, h):
     state.disparo_rapido_activo = True
     state.disparo_rapido_timer_fin = pygame.time.get_ticks() + 12000
+
 
 def _activar_puntos_x2(pu, h):
     state.puntos_x2_activo = True
@@ -105,11 +109,24 @@ Extender `COLOR_POWERUP`:
 ### 2.5 Spawn en nivel
 - Modificar el spawn aleatorio actual (25% al matar enemigo) para incluir los nuevos tipos:
   ```python
-  random.choice([
-      "homing", "misil", "escudo", "triple_shot", "speed_boost",
-      "motor_base", "motor_burst", "motor_pulse", "motor_supercharged",
-      "vida_extra", "daño_boost", "escudo_temporal", "disparo_rapido", "puntos_x2"
-  ])
+  random.choice(
+      [
+          "homing",
+          "misil",
+          "escudo",
+          "triple_shot",
+          "speed_boost",
+          "motor_base",
+          "motor_burst",
+          "motor_pulse",
+          "motor_supercharged",
+          "vida_extra",
+          "daño_boost",
+          "escudo_temporal",
+          "disparo_rapido",
+          "puntos_x2",
+      ]
+  )
   ```
 - Añadir spawn fijo en oleadas: cada 3 oleadas, un powerup guaranteed aparece en el centro de la formación.
 
