@@ -6,3 +6,23 @@ logros.json
 ajustes.json
 error_log.txt
 *.gif
+
+# Calidad y cobertura
+.coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Capturas y grabaciones (generadas por usuario)
+capturas/
+
+# Build artifacts
+dist/
+build/
+*.deb
+*.exe
+*.spec
+
+# Entorno local
+.env
+*.log
