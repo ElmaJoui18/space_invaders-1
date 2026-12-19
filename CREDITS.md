@@ -1,7 +1,7 @@
 # Créditos y Atribuciones — Space Invaders: Neo
 
 **Versión:** v3.0.0D
-**Fecha:** 2026-12-18
+**Fecha:** 2026-12-19
 
 ---
 
@@ -40,6 +40,34 @@
 
 ---
 
+## Sprites y Gráficos
+
+> Todos los sprites son **CC0 (Dominio Público)** de los packs **Void** de **Foozle**, creados por **Baldur**. La atribución es opcional pero muy apreciada.
+
+| Pack / Directorio | Asset Pack | Autor | Licencia | Distribuidor | URL |
+|-------------------|------------|-------|----------|--------------|-----|
+| `sprites/nave/` | Void - Main Ship 1.0 | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+| `sprites/enemigos_nivel_1-35/` | Void - Fleet Pack 1 | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+| `sprites/enemigos_nivel_36-65/` | Void - Fleet Pack 2 | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+| `sprites/enemigos_nivel_66-100/` | Void - Fleet Pack 3 | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+| `sprites/extras/` | Void - Pickups Pack | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+| `sprites/efectos_y_nivel_esquiva/` | Void - Environment Pack | Baldur | CC0 | Foozle | https://foozlecc.itch.io/ |
+
+> **Total:** ~400 archivos (fuentes Aseprite + PNGs exportados) — **Todos CC0**
+
+---
+
+## Fuentes
+
+| Archivo | Autor / Proyecto | Licencia | URL |
+|---------|------------------|----------|-----|
+| `fonts/PressStart2P.ttf` | The Press Start 2P Project Authors (codeman38) | SIL OFL 1.1 | https://github.com/codeman38/PressStart2P |
+| `fonts/VT323.ttf` | The VT323 Project Authors (peter.hull@oikoi.com) | SIL OFL 1.1 | https://github.com/thevt323project/vt323 |
+
+> **Uso en código:** `PressStart2P.ttf` para interfaz, `VT323.ttf` para texto de sistema (definidos en `utilidades.py`)
+
+---
+
 ## Código y librerías
 
 | Componente | Autor / Proyecto | Licencia | URL |
@@ -52,20 +80,6 @@
 | pytest | pytest-dev | MIT | https://pytest.org |
 | Ruff | Astral | MIT | https://github.com/astral-sh/ruff |
 | mypy | mypy Team | MIT | https://mypy-lang.org |
-
----
-
-## Assets visuales (sprites, fuentes)
-
-| Asset | Autor / Fuente | Licencia | Estado |
-|-------|----------------|----------|--------|
-| Sprites enemigos (Kla'ed, Nairan, Nautolan) | *Propio / Desconocido* | *Pendiente verificación* | ⚠️ Verificar |
-| Nave principal, escudos, motores, armas | *Propio / Desconocido* | *Pendiente verificación* | ⚠️ Verificar |
-| Powerups (motores, escudos, armas) | *Propio / Desconocido* | *Pendiente verificación* | ⚠️ Verificar |
-| Efectos (explosiones, asteroides, fondos) | *Propio / Desconocido* | *Pendiente verificación* | ⚠️ Verificar |
-| Fuentes: PixelOperator, PressStart2P, VT323 | Varios | *Verificar cada una* | ⚠️ Verificar |
-
-> **Acción:** Auditar licencias de sprites y fuentes (misma metodología que audio).
 
 ---
 
@@ -83,6 +97,10 @@
 
 ## Agradecimientos especiales
 
+- **Baldur** (artista) y **Foozle** (distribuidor) por los packs Void CC0 de sprites espaciales
+- **Alex McCulloch (Pro Sensory)**, **MintoDog**, **HydroGene**, **SketchyLogic**, **Agecaf** por música CC0 en OpenGameArt
+- **Toolbench / Sheetwise Studio** por SFX CC0
+- **codeman38** (PressStart2P) y **Peter Hull** (VT323) por fuentes OFL
 - Comunidad de Python y Pygame por la base técnica
 - Creadores de assets CC0/CC-BY en OpenGameArt, Freesound, Incompetech, Kenney.nl, AnyonePlaying, Toolbench, Sheetwise Studio
 - Colaboradores y testers del proyecto
@@ -91,11 +109,11 @@
 
 ## Cómo actualizar
 
-1. Al añadir/actualizar un asset con licencia CC-BY u otra que requiera atribución, añadir fila en la tabla correspondiente.
+1. Al añadir/actualizar un asset con licencia que requiera atribución (CC-BY, OFL, etc.), añadir fila en la tabla correspondiente.
 2. Incluir: nombre del asset en el juego, autor real, licencia exacta, URL de fuente, fecha.
-3. Si la licencia cambia, actualizar ambas tablas (`LICENSE_AUDIO.md` y `CREDITS.md`).
+3. Si la licencia cambia, actualizar las tablas correspondientes (`LICENSE_AUDIO.md`, `LICENSE_SPRITES.md`, `CREDITS.md`).
 4. Commit con mensaje: `docs(credits): add attribution for <asset> (<license>)`.
 
 ---
 
-**Última actualización:** 2026-12-18 — Sustitución completa de audio a CC0
+**Última actualización:** 2026-12-19 — Sprites CC0 confirmados (Foozle/Void); fuentes OFL verificadas; PixelOperator corruptos eliminados
